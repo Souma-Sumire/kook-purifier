@@ -161,6 +161,7 @@ div[class*="guild-banner-box"],
 .kbc-banner-wrapper,
 .mixed-ad-carousel-wrapper,
 .mixed-ad-carousel,
+.radio-room-ad-banner,
 .sdk-ad-container,
 .kook-ad-image,
 [class*="audio-center-promotion"],
@@ -437,6 +438,7 @@ div[class*="meme-item"] {
 .guild-guide-role-wrapper,
 .dialog-guild-boost-contain,
 .guild-boost-use-buy,
+.guild-vip7-expired,
 .GuildBoostDialog {
   display: none !important;
 }
@@ -447,6 +449,8 @@ div[class*="meme-item"] {
    ========================================================================== */
 
 div.vip-tag,
+.private-vip-tag,
+.vip-icon-accompaniment,
 .vip-decoration,
 .nitro-badge,
 .premium-indicator,
@@ -614,6 +618,7 @@ div.friend-list-ad-banner,
 div.voice-icon.screen,
 div.text-channel-unread-icon,
 div.guild-unread-icon,
+div.golive-unread-icon,
 div.connect-info {
   display: none !important;
 }
@@ -630,6 +635,11 @@ div.connect-info {
 /* 组队工具：标题栏入口按钮与成员列表顶部的招募摘要，保留其余成员列表 */
 .team-entry,
 .team-summary {
+  display: none !important;
+}
+
+/* 组队引导行：频道列表内插入的"使用组队工具邀请其他人"，10 秒倒计时后自行消失 */
+.team-channel-hint {
   display: none !important;
 }
 
@@ -675,6 +685,12 @@ body > div.buff-hq-tooltip {
 .float-popup-wrapper:has([class*="promotion"]),
 .float-popup-wrapper:has([class*="MallTips"]),
 .MallTipsPopUp {
+  display: none !important;
+}
+
+/* 运营活动标签：开黑节等入口角标与成员活动标识 */
+.khj-entry-tag,
+.member-activity-tag {
   display: none !important;
 }
 
