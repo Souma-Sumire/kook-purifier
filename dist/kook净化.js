@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         KOOK净化
 // @namespace    https://greasyfork.org/zh-CN/scripts/546095
-// @version      1.2.30
+// @version      1.2.31
 // @description  隐藏KOOK网页版广告，替换入场音效，禁用主播模式进程检测
 // @author       KOOK Purifier
 // @match        https://www.kookapp.cn/*
@@ -1070,6 +1070,7 @@ s.textContent = `
 
 /* 隐藏：商业推广弹窗遮罩 */
 .chuanyu-modal-container:has(.promotion-dialog),
+.chuanyu-modal-container:has(.ans-guide-alert-content),
 .chuanyu-modal-container:has(.kpm-vip-modal),
 .chuanyu-modal-container:has(.vip-buy-modal),
 .chuanyu-modal-container:has(.vip-promotion-modal),
@@ -1086,6 +1087,7 @@ s.textContent = `
 .chuanyu-modal-container:has(.download-app-modal),
 .chuanyu-modal-container:has([class*="newversion"]),
 .khj-modal-container:has(.promotion-dialog),
+.khj-modal-container:has(.ans-guide-alert-content),
 .khj-modal-container:has(.kpm-vip-modal),
 .khj-modal-container:has(.dialog-payment),
 .khj-modal-container:has(.goods-modal),
@@ -1101,6 +1103,7 @@ s.textContent = `
 
 /* 推广/引导/活动弹窗 */
 .promotion-dialog,
+.ans-guide-alert-content,
 .guide-banner-container,
 .download-modal,
 .kpm-vip-modal,
@@ -1194,6 +1197,7 @@ div[class*="guild-banner-box"],
 .kbc-banner-wrapper,
 .mixed-ad-carousel-wrapper,
 .mixed-ad-carousel,
+.radio-room-ad-banner,
 .sdk-ad-container,
 .kook-ad-image,
 [class*="audio-center-promotion"],
@@ -1452,6 +1456,31 @@ div[class*="meme-item"] {
 
 
 /* ==========================================================================
+   语音厅（语音房）
+   整块界面隐藏：麦位、礼物打赏、金币余额与打赏榜单
+   ========================================================================== */
+
+.radio-guild,
+.radio-room {
+  display: none !important;
+}
+
+
+/* ==========================================================================
+   企业私域（付费开通与续费）
+   ========================================================================== */
+
+.form-private-domain-set,
+.private-domain-actions,
+.private-domain-auth-list,
+.private-domain-auth-item,
+.dialog-annual-private-domain-confirm,
+.renew-manage {
+  display: none !important;
+}
+
+
+/* ==========================================================================
    服务器助推 (Boost)
    ========================================================================== */
 
@@ -1468,8 +1497,17 @@ div[class*="meme-item"] {
 .guild-boost-item,
 .guild-boost-level-list,
 .guild-guide-role-wrapper,
+.guild-setting-boost-level,
+.boost-guild-info,
+.boost-info,
+.boost-wait,
+.boost-expire-time,
+.boost-button,
+.boost-number-chart,
+.boost-number-chart-tip,
 .dialog-guild-boost-contain,
 .guild-boost-use-buy,
+.guild-vip7-expired,
 .GuildBoostDialog {
   display: none !important;
 }
@@ -1480,16 +1518,19 @@ div[class*="meme-item"] {
    ========================================================================== */
 
 div.vip-tag,
+.private-vip-tag,
+.vip-icon-accompaniment,
 .vip-decoration,
 .nitro-badge,
 .premium-indicator,
 .setting-buy-vip,
 .setting-buy-vip-expire,
-.kpm-vip-modal,
 .kpm-vip-top-parent,
+.kpm-vip-modal-confirm,
 .kmp_vip_tips,
 .kmp_vip_tips_link,
 .kmp_vip_tips_parent,
+[class*="discover-kpm-rank"],
 .vip-price-tips,
 .invite-vip-gradient-bg,
 .upload-preview-buy-vip {
@@ -1647,6 +1688,7 @@ div.friend-list-ad-banner,
 div.voice-icon.screen,
 div.text-channel-unread-icon,
 div.guild-unread-icon,
+div.golive-unread-icon,
 div.connect-info {
   display: none !important;
 }
@@ -1660,8 +1702,14 @@ div.connect-info {
   display: none !important;
 }
 
-/* 组队工具：只隐藏成员列表顶部的招募摘要，保留其余成员列表 */
+/* 组队工具：标题栏入口按钮与成员列表顶部的招募摘要，保留其余成员列表 */
+.team-entry,
 .team-summary {
+  display: none !important;
+}
+
+/* 组队引导行：频道列表内插入的"使用组队工具邀请其他人"，10 秒倒计时后自行消失 */
+.team-channel-hint {
   display: none !important;
 }
 
@@ -1671,7 +1719,11 @@ div.connect-info {
   display: none !important;
 }
 
-body > div.buff-hq-tooltip {
+/* 付费限制升级入口：屏幕分享人数、直播观众数、高清语音 BUFF */
+body > div.buff-hq-tooltip,
+.buff-hq-tooltip-anchor,
+.ssd-upgrade-entry,
+.golive-self-upgrade-icon {
   display: none !important;
 }
 
@@ -1707,6 +1759,12 @@ body > div.buff-hq-tooltip {
 .float-popup-wrapper:has([class*="promotion"]),
 .float-popup-wrapper:has([class*="MallTips"]),
 .MallTipsPopUp {
+  display: none !important;
+}
+
+/* 运营活动标签：开黑节等入口角标与成员活动标识 */
+.khj-entry-tag,
+.member-activity-tag {
   display: none !important;
 }
 
