@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         KOOK净化
 // @namespace    https://greasyfork.org/zh-CN/scripts/546095
-// @version      1.2.31
+// @version      1.2.32
 // @description  隐藏KOOK网页版广告，替换入场音效，禁用主播模式进程检测
 // @author       KOOK Purifier
 // @match        https://www.kookapp.cn/*
@@ -1482,33 +1482,26 @@ div[class*="meme-item"] {
 
 /* ==========================================================================
    服务器助推 (Boost)
+   整屏助力页必须拦截根容器：只隐藏内部容器时，全屏深色背板仍会铺满窗口，
+   而关闭按钮就藏在被隐藏的容器里，点击后即黑屏且无法退出
    ========================================================================== */
 
-.guild-boost-level,
+.dialog-guild-boost,
+.guild-boost-subtitle,
 .guild-boost-level-detail,
 .guild-boost-level-item,
-.guild-booster-level,
+.guild-boost-level-list,
+.guild-boost-item,
+.guild-boost-use-buy,
 .boost-level,
 .boost-level-progress,
-.boost-level-rights,
-.boost-level-tip,
-.boost-badge,
-.booster-logo,
-.guild-boost-item,
-.guild-boost-level-list,
-.guild-guide-role-wrapper,
-.guild-setting-boost-level,
 .boost-guild-info,
-.boost-info,
-.boost-wait,
-.boost-expire-time,
-.boost-button,
-.boost-number-chart,
-.boost-number-chart-tip,
-.dialog-guild-boost-contain,
-.guild-boost-use-buy,
-.guild-vip7-expired,
-.GuildBoostDialog {
+.boost-info {
+  display: none !important;
+}
+
+/* 动态头像解锁弹窗内的「服务器助力」与「立即购买 BUFF」，指向已拦截的付费页 */
+.big-button.open-vip {
   display: none !important;
 }
 
