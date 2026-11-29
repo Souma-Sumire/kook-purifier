@@ -472,6 +472,11 @@ div[class*="meme-item"] {
   display: none !important;
 }
 
+/* 服务器菜单中的「服务器助力」入口，按其专属图标定位，避免误伤其它菜单项 */
+.menu-item:has(.icon-guild-right) {
+  display: none !important;
+}
+
 
 /* ==========================================================================
    VIP / 高级会员
