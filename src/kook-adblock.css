@@ -432,6 +432,17 @@ div[class*="meme-item"] {
   display: none !important;
 }
 
+/* 语音频道麦位中的「小游戏引导」推广卡片：占据一个完整麦位并挤占真实成员，
+   连同承载它的麦位格整格移除；该行已无真实成员麦位时整行收起，不留空白行 */
+.voice-mini-game-card,
+.flex-host-item:has(> .voice-mini-game-card) {
+  display: none !important;
+}
+
+.stage-row:has(> .flex-host-item:has(> .voice-mini-game-card)):not(:has(> .flex-host-item:not(:has(> .voice-mini-game-card)))) {
+  display: none !important;
+}
+
 
 /* ==========================================================================
    企业私域（付费开通与续费）
