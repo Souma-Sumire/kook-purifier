@@ -34,3 +34,14 @@ node kook-userscript.js
 # 自行编译 GUI 工具
 dotnet build KOOKPurifier.GUI -c Release
 ```
+
+## Star 趋势
+
+<a href="https://www.star-history.com/#Souma-Sumire/kook-purifier&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Souma-Sumire/kook-purifier&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=Souma-Sumire/kook-purifier&type=Date" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=Souma-Sumire/kook-purifier&type=Date" />
+  </picture>
+</a>
+
